@@ -1,0 +1,109 @@
+"use client";
+
+import type { FC, ReactElement, MouseEvent } from "react";
+
+import { useEffect, useRef, useState } from "react";
+
+import Image from "next/image";
+
+import { ChevronIcon } from "./assets/ChevronIcon";
+
+import styles from "./NewArrivals.module.css";
+
+type Arrival = {
+  id: string | number;
+  title: string;
+  thumbnail: string;
+  price: number;
+  brand: string;
+};
+
+interface NewArrivalsProps {
+  products: Arrival[];
+}
+
+export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const slideRef = useRef<HTMLDivElement>(null);
+
+  const handlePrevious = () => {
+    setCurrentIndex((currentIndex - 1 + products.length) % products.length);
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((currentIndex + 1) % products.length);
+  };
+
+  const handleDotClick = (element: MouseEvent<HTMLDivElement>) => {
+    if (!(element.target instanceof Element)) return;
+
+    const target = element.target as HTMLDivElement;
+
+    const index = target.closest<HTMLButtonElement>("[data-index]")?.dataset.index ?? currentIndex;
+
+    setCurrentIndex(Number(index));
+  };
+
+  useEffect(() => {
+    const element = slideRef.current;
+
+    if (!element) return;
+
+    element.style.setProperty("--current-index", currentIndex.toString());
+
+    return (): void => {
+      element.style.removeProperty("--current-index");
+    };
+  }, [currentIndex]);
+
+  return (
+    <div className={styles.newArrivals}>
+      <div className={styles.newArrivals__header}>
+        <p className={styles.newArrivals__title}>New Arrivals</p>
+        <div className={styles.newArrivals__controls}>
+          <ChevronIcon className={styles.newArrivals__prev} onClick={handlePrevious} />
+          <ChevronIcon className={styles.newArrivals__next} onClick={handleNext} />
+        </div>
+      </div>
+
+      <div className={styles.newArrivals__slidesWrapper}>
+        <div className={styles.newArrivals__items} ref={slideRef}>
+          {products.map((item, index) => {
+            return (
+              <div key={item.id} className={styles.newArrivals__slide}>
+                <div className={styles.newArrivals__slideImageContainer}>
+                  <Image src={item.thumbnail} alt={item.title} className={styles.newArrivals__slideImage} fill />
+                </div>
+
+                <div className={styles.newArrivals__slideContent}>
+                  <p>New drop</p>
+                  <p className={styles.newArrivals__captionTitle}>{products[index]?.title}</p>
+                  <p>{products[index]?.brand}</p>
+                  <p className={styles.newArrivals__captionPrice}>USD {products[index]?.price}</p>
+                  <div className={styles.newArrivals__buttons}>
+                    <button className={styles.newArrivals__button}>Add to Cart</button>
+                    <button className={styles.newArrivals__button}>Add to Wishlist</button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className={styles.newArrivals__dots} onClick={handleDotClick}>
+        {Array.from({ length: products.length }, (_, index) => {
+          return (
+            <button
+              type="button"
+              data-index={index}
+              className={`${styles.newArrivals__dot} ${index === currentIndex || index === currentIndex + 1 ? styles.newArrivals__dotActive : ""}`}
+              key={index}
+            />
+          );
+        })}
+      </div>
+    </div>
+  );
+};

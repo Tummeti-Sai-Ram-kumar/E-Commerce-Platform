@@ -1,0 +1,164 @@
+.footer {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: white;
+  background: #00458F;
+}
+
+.footer__left {
+  width: 80%;
+  margin: 60px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 10px;
+}
+
+
+.footer__title {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.footer__newsLetterTitle,
+.footer__followUsTitle,
+.footer__copyright {
+  margin-bottom: 10px;
+}
+
+.footer__newsLetterTitle {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.footer__followUsTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer__newsLetterInputContainer {
+  position: relative;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.22);
+}
+
+.footer__newsLetterInput {
+  border: none;
+  outline: none;
+
+  border-radius: inherit;
+  padding: 10px 20px;
+  width: 100%;
+}
+
+.footer__newsLetterButton {
+  position: absolute;
+  right: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: inherit;
+  background: #00458F;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer__newsLetterButton:hover {
+  color: #00458F;
+}
+
+.footer__quickLinks {
+  list-style: none;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer__quickLink {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  fill: white;
+}
+
+.footer__quickLink:hover {
+  animation: spin 1s linear;
+}
+
+.footer__banner {
+  position: relative;
+  width: 100%;
+}
+
+.footer__bannerImage {
+  object-fit: cover;
+}
+
+@media (max-width: 900px) and (orientation: portrait),
+(max-width: 600px) and (orientation: landscape) {
+  .footer {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .footer__left {
+    align-items: center;
+  }
+
+  .footer__newsLetterTitle,
+  .footer__followUsTitle,
+  .footer__copyright {
+    text-align: center;
+  }
+}
+
+@media (max-width: 500px) and (orientation: portrait),
+(max-width: 768px) and (orientation: landscape) {
+  .footer__left {
+    margin: 20px auto;
+    gap: 5px;
+  }
+
+  .footer__newsLetterTitle,
+  .footer__followUsTitle,
+  .footer__copyright {
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+
+  .footer__newsLetterInputContainer {
+    font-size: 20px;
+  }
+
+  .footer__newsLetterInput {
+    padding: 10px 15px;
+  }
+
+  .footer__newsLetterButton {
+    padding: 10px 15px;
+    border: none;
+  }
+
+  .footer__quickLinks {
+    gap: 10px;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotateY(0deg);
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}

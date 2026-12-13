@@ -1,0 +1,91 @@
+.about {
+  width: 90%;
+  max-width: 720px;
+  margin: 60px auto 80px;
+}
+
+.about__eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00458f;
+  margin-bottom: 8px;
+}
+
+.about__title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #00458f;
+  line-height: 1.2;
+}
+
+.about__subtitle {
+  font-size: 22px;
+  margin: 28px 0 12px;
+  color: #00458f;
+}
+
+.about__text {
+  font-size: 18px;
+  line-height: 1.65;
+  margin-bottom: 14px;
+  color: #222;
+}
+
+.about__list {
+  margin: 0 0 16px 1.2em;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: #222;
+}
+
+.about__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.about__link {
+  color: #00458f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.about__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about__linkSecondary {
+  color: #555;
+  text-decoration: none;
+}
+
+.about__linkSecondary:hover {
+  color: #00458f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 500px) and (orientation: portrait),
+  (max-width: 768px) and (orientation: landscape) {
+  .about {
+    margin: 40px auto 60px;
+  }
+
+  .about__title {
+    font-size: 26px;
+  }
+
+  .about__subtitle {
+    font-size: 18px;
+  }
+
+  .about__text,
+  .about__list {
+    font-size: 16px;
+  }
+}
