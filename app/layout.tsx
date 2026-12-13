@@ -1,6 +1,5 @@
 import type { FC, PropsWithChildren, ReactElement } from "react";
 import { Metadata } from "next";
-
 import { Poppins } from "next/font/google";
 
 /* @ is path alising that indicates the project root which is a convention kept inside tsConfig.json */
@@ -9,7 +8,6 @@ import { Poppins } from "next/font/google";
   A folder starting with _ is private: Next ignores it for routing, so even a
   page.tsx inside it is not a URL. Without the _, a page.tsx in that folder becomes a public route.
 */
-
 import { Navigation } from "@/app/_components/Navigation/Navigation";
 import "@/app/_styles/styles.css";
 /* 

@@ -1,11 +1,10 @@
 import type { FC, ReactElement } from "react";
-
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 
-import { TwitterIcon } from "./TwitterIcon";
-import { InstagramIcon } from "./InstagramIcon";
 import { FacebookIcon } from "./FacebookIcon";
+import { InstagramIcon } from "./InstagramIcon";
+import { TwitterIcon } from "./TwitterIcon";
 
 import styles from "./Footer.module.css";
 

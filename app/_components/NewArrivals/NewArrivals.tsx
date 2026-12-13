@@ -1,9 +1,7 @@
 "use client";
 
 import type { FC, ReactElement, MouseEvent } from "react";
-
 import { useEffect, useRef, useState } from "react";
-
 import Image from "next/image";
 
 import { ChevronIcon } from "./assets/ChevronIcon";

@@ -1,9 +1,8 @@
 import { FC, ReactElement } from "react";
-
 import Link from "next/link";
 
+import { Product } from "../Product/Product";
 import { getProducts } from "@/app/_data/data";
-import { Product } from "@/app/_components/Product/Product";
 import type { Product as productType } from "@/app/products/page";
 
 import styles from "./ProductsExpander.module.css";

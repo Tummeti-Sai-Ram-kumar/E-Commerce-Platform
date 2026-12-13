@@ -1,11 +1,11 @@
 import type { FC, ReactElement } from "react";
-
 import { Suspense } from "react";
 
+import { Loader } from "@/app/_components/Loader/Loader";
+import { ProductFilters } from "@/app/_components/ProductFilters/ProductFilters";
+import { ProductList } from "@/app/_components/ProductList/ProductList";
+
 import styles from "@/app/_styles/Products.module.css";
-import { ProductFilters } from "../_components/ProductFilters/ProductFilters";
-import { ProductList } from "../_components/ProductList/ProductList";
-import { Loader } from "../_components/Loader/Loader";
 
 export type Product = {
   avg_price: number;

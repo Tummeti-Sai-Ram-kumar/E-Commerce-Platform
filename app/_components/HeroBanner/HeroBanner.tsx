@@ -1,8 +1,7 @@
 import { FC, ReactElement } from "react";
-
 import Image from "next/image";
 
-import heroBannerDesktop from "@/app/_components/HeroBanner/assets/heroBannerDesktop.png";
+import heroBannerDesktop from "./assets/heroBannerDesktop.png";
 
 import styles from "./HeroBanner.module.css";
 

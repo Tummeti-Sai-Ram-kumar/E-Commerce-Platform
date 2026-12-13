@@ -1,11 +1,11 @@
 import type { FC, ReactElement } from "react";
 
+import styles from "../NewArrivals.module.css";
+
 interface ChevronIconProps {
   className?: string;
   onClick: () => void;
 }
-
-import styles from "../NewArrivals.module.css";
 
 export const ChevronIcon: FC<ChevronIconProps> = ({ className, onClick }): ReactElement => (
   <button type="button" className={className} onClick={onClick}>

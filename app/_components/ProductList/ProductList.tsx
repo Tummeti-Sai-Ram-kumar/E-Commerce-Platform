@@ -1,7 +1,7 @@
 import { FC, ReactElement } from "react";
 
-import { getProducts } from "@/app/_data/data";
 import { Product } from "../Product/Product";
+import { getProducts } from "@/app/_data/data";
 import { Product as ProductType } from "@/app/products/page";
 
 import styles from "./ProductList.module.css";

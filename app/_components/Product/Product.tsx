@@ -1,5 +1,4 @@
 import type { FC, ReactElement } from "react";
-
 import Image from "next/image";
 
 import type { Product as productType } from "@/app/products/page";

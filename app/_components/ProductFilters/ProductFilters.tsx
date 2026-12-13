@@ -1,7 +1,7 @@
 "use client";
 
 import type { FC, ReactElement, MouseEvent } from "react";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import styles from "./ProductFilters.module.css";
 
