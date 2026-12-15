@@ -1,0 +1,31 @@
+.stepper {
+    display: flex;
+    width: 100px;
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 5px;
+    gap: 10px;
+    background: #004793;
+}
+
+.stepper__decrement,
+.stepper__increment,
+.stepper__input {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.stepper__input {
+    cursor: auto
+}
+
+.stepper__decrement:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

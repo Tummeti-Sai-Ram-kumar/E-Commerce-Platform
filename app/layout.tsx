@@ -9,6 +9,8 @@ import { Poppins } from "next/font/google";
   page.tsx inside it is not a URL. Without the _, a page.tsx in that folder becomes a public route.
 */
 import { Navigation } from "@/app/_components/Navigation/Navigation";
+import { RootLayoutProvider } from "@/app/_context/RootLayoutProvider";
+
 import "@/app/_styles/styles.css";
 /* 
   This is the entry point for the application and it wraps every page as a children.
@@ -87,10 +89,12 @@ const fontName = Poppins({
 
 const RootLayout: FC<PropsWithChildren> = ({ children }): ReactElement => {
   return (
-    <html>
+    <html lang="en">
       <body className={fontName.className}>
-        <Navigation />
-        <main>{children}</main>
+        <RootLayoutProvider>
+          <Navigation />
+          <main>{children}</main>
+        </RootLayoutProvider>
       </body>
     </html>
   );

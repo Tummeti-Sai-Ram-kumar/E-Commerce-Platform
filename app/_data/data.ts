@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { Product } from "@/app/products/page";
+import { ProductType } from "@/app/types";
 
 const API_ARRIVALS_URL = process.env.VITE_ARRIVALS_URL;
 const API_PRODUCT_URL = process.env.VITE_PRODUCT_URL;
@@ -49,7 +49,7 @@ export const getProducts = async () => {
 export const getProduct = async (productId: string) => {
 	try {
 		const { data: products } = await getProducts();
-		const product = products.find((product: Product) => product.id === productId);
+		const product = products.find((product: ProductType) => product.id === productId);
 		return product;
 
 	} catch (err) {

@@ -119,24 +119,12 @@
   font-weight: 600;
 }
 
-.newArrivals__button {
-  padding: 10px;
-  border-radius: 5px;
-  font-size: 16px;
-  font-weight: 600;
-  color: #004793;
-  background: #ffffff;
-  border: 1px solid rgba(0, 71, 147, 0.25);
-  margin-right: 30px;
-  margin-top: 20px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.newArrivals__button:hover {
-  background: #004793;
-  border-color: #004793;
-  color: #ffffff;
+.newArrivals__buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 30px;
+  transform: translateY(20px);
 }
 
 @keyframes slide {

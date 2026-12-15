@@ -7,17 +7,6 @@ import { ProductList } from "@/app/_components/ProductList/ProductList";
 
 import styles from "@/app/_styles/Products.module.css";
 
-export type Product = {
-  avg_price: number;
-  id: string;
-  image: string;
-  min_price: number;
-  max_price: number;
-  title: string;
-  thumbnail: string;
-  brand: string;
-};
-
 interface ProductsProps {
   searchParams: Promise<{ [key: string]: string | undefined }>;
 }

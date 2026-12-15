@@ -1,12 +1,15 @@
 import type { FC, ReactElement } from "react";
 import Image from "next/image";
 
-import type { Product as productType } from "@/app/products/page";
+import { Button } from "@/app/_components/Button/Button";
+
+import type { ProductType } from "@/app/types";
+import { ButtonType } from "@/app/types";
 
 import styles from "./Product.module.css";
 
 export interface ProductProps {
-  product: productType;
+  product: ProductType;
 }
 
 export const Product: FC<ProductProps> = ({ product }): ReactElement => {
@@ -21,7 +24,7 @@ export const Product: FC<ProductProps> = ({ product }): ReactElement => {
 
         <div className={styles.product__actions}>
           <p className={styles.product__price}>USD {product.avg_price}</p>
-          <button className={styles.product__cart}>+ Add To Cart</button>
+          <Button name={ButtonType.ADD_TO_CART} className={styles.product__cart} />
         </div>
       </div>
     </div>

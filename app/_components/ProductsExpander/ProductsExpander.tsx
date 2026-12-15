@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Product } from "../Product/Product";
 import { getProducts } from "@/app/_data/data";
-import type { Product as productType } from "@/app/products/page";
+import type { ProductType } from "@/app/types";
 
 import styles from "./ProductsExpander.module.css";
 
@@ -18,7 +18,7 @@ export const ProductsExpander: FC = async (): Promise<ReactElement> => {
         <p className={styles.productsExpander__title}>Trending Products</p>
       </div>
       <div className={styles.productsExpander__products}>
-        {primaryProducts.map((product: productType) => {
+        {primaryProducts.map((product: ProductType) => {
           return <Product key={product.id} product={product} />;
         })}
         <div className={styles.productsExpander__exploreAllProducts}>

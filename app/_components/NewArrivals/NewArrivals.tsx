@@ -4,23 +4,24 @@ import type { FC, ReactElement, MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+import type { ProductType } from "@/app/types";
+
+import { Stepper } from "@/app/_components/Stepper/Stepper";
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
+import { ButtonType } from "@/app/types";
+
 import { ChevronIcon } from "./assets/ChevronIcon";
+import { Button } from "../Button/Button";
 
 import styles from "./NewArrivals.module.css";
 
-type Arrival = {
-  id: string | number;
-  title: string;
-  thumbnail: string;
-  price: number;
-  brand: string;
-};
-
 interface NewArrivalsProps {
-  products: Arrival[];
+  products: (ProductType & { price: number })[];
 }
 
 export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement => {
+  const { cartItems, setCartItems } = useRootLayoutContext();
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const slideRef = useRef<HTMLDivElement>(null);
@@ -68,6 +69,8 @@ export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement =>
       <div className={styles.newArrivals__slidesWrapper}>
         <div className={styles.newArrivals__items} ref={slideRef}>
           {products.map((item, index) => {
+            const isInCart = cartItems.some((cartItem) => cartItem.id === item.id);
+
             return (
               <div key={item.id} className={styles.newArrivals__slide}>
                 <div className={styles.newArrivals__slideImageContainer}>
@@ -80,8 +83,8 @@ export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement =>
                   <p>{products[index]?.brand}</p>
                   <p className={styles.newArrivals__captionPrice}>USD {products[index]?.price}</p>
                   <div className={styles.newArrivals__buttons}>
-                    <button className={styles.newArrivals__button}>Add to Cart</button>
-                    <button className={styles.newArrivals__button}>Add to Wishlist</button>
+                    <Button name={ButtonType.ADD_TO_CART} />
+                    <Button name={ButtonType.ADD_TO_WISHLIST} disabled />
                   </div>
                 </div>
               </div>
