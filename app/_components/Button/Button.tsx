@@ -2,31 +2,50 @@
 
 import type { FC, ReactElement } from "react";
 
+import { ButtonType, ProductType } from "@/app/types";
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
+import { Stepper } from "@/app/_components/Stepper/Stepper";
+
 import styles from "./Button.module.css";
-import { ButtonType } from "@/app/types";
 
 interface ButtonProps {
   name: string;
   disabled?: boolean;
   className?: string;
+  item?: ProductType;
 }
 
-export const Button: FC<ButtonProps> = ({ name, className, disabled = false }): ReactElement => {
-  const handleAddToCart = (item: ProductType) => {
+interface InnerButtonProps extends Omit<ButtonProps, "item"> {
+  onclick?: () => void;
+}
+
+const InnerButton: FC<InnerButtonProps> = ({ name, className, disabled = false, onclick }) => {
+  return (
+    <button type="button" className={`${styles.button} ${className ?? ""}`} disabled={disabled} onClick={onclick}>
+      {name}
+    </button>
+  );
+};
+
+export const Button: FC<ButtonProps> = ({ name, className, disabled = false, item }): ReactElement => {
+  const { showCart, setShowCart, cartItems, setCartItems } = useRootLayoutContext();
+
+  const isInCart = cartItems.some((cartItem) => cartItem.id === item?.id);
+
+  const handleAddToCart = (item?: ProductType) => {
+    if (!item) return;
+
     setCartItems((cartItems) => [{ ...item, quantity: 1 }, ...cartItems]);
+    setShowCart(true);
   };
 
   if (name === ButtonType.ADD_TO_WISHLIST) {
-    return (
-      <button type="button" className={`${styles.button} ${className ?? ""}`} disabled={disabled}>
-        {name}
-      </button>
-    );
+    return <InnerButton name={name} className={className} disabled={disabled} />;
   }
 
-  return (
-    <button type="button" className={`${styles.button} ${className ?? ""}`} disabled={disabled} onClick={() => handleAddToCart(item)}>
-      {name}
-    </button>
+  return isInCart ? (
+    <Stepper item={item} className={className} />
+  ) : (
+    <InnerButton name={name} className={className} disabled={disabled} onclick={() => handleAddToCart(item)} />
   );
 };

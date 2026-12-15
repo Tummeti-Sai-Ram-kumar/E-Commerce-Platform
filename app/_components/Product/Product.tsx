@@ -24,7 +24,7 @@ export const Product: FC<ProductProps> = ({ product }): ReactElement => {
 
         <div className={styles.product__actions}>
           <p className={styles.product__price}>USD {product.avg_price}</p>
-          <Button name={ButtonType.ADD_TO_CART} className={styles.product__cart} />
+          <Button name={ButtonType.ADD_TO_CART} className={styles.product__cart} item={product} />
         </div>
       </div>
     </div>

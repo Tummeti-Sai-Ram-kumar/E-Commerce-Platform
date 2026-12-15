@@ -9,17 +9,18 @@ import { ProductType } from "@/app/types";
 import styles from "./Stepper.module.css";
 
 interface StepperProps {
-  item: ProductType;
+  item?: ProductType;
+  className?: string;
 }
 
-export const Stepper: FC<StepperProps> = ({ item }): ReactElement => {
+export const Stepper: FC<StepperProps> = ({ item, className }): ReactElement => {
   const { cartItems, setCartItems } = useRootLayoutContext();
 
-  const itemQuanity = cartItems.find((cartItem) => cartItem.id === item.id)?.quantity ?? 0;
+  const itemQuanity = cartItems.find((cartItem) => cartItem.id === item?.id)?.quantity ?? 0;
 
-  const handleDecrement = (item: ProductType) => {
+  const handleDecrement = (item?: ProductType) => {
     const editedCartItems = cartItems.map((cartItem) => {
-      return cartItem.id === item.id ? { ...cartItem, quantity: cartItem.quantity - 1 } : cartItem;
+      return cartItem.id === item?.id ? { ...cartItem, quantity: cartItem.quantity - 1 } : cartItem;
     });
 
     const filteredCartItems = editedCartItems.filter((cartItem) => cartItem.quantity > 0);
@@ -27,16 +28,16 @@ export const Stepper: FC<StepperProps> = ({ item }): ReactElement => {
     setCartItems(filteredCartItems);
   };
 
-  const handleIncrement = (item: ProductType) => {
+  const handleIncrement = (item?: ProductType) => {
     const editedCartItems = cartItems.map((cartItem) =>
-      cartItem.id === item.id ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem,
+      cartItem.id === item?.id ? { ...cartItem, quantity: cartItem.quantity + 1 } : cartItem,
     );
 
     setCartItems(editedCartItems);
   };
 
   return (
-    <div className={styles.stepper}>
+    <div className={`${styles.stepper} ${className ?? ""}`}>
       <button className={styles.stepper__decrement} onClick={() => handleDecrement(item)} disabled={itemQuanity === 0}>
         -
       </button>
