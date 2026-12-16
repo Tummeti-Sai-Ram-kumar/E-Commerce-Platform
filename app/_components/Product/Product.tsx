@@ -1,10 +1,9 @@
 import type { FC, ReactElement } from "react";
 import Image from "next/image";
 
-import { Button } from "@/app/_components/Button/Button";
+import { ButtonType, type ProductType } from "@/app/types";
 
-import type { ProductType } from "@/app/types";
-import { ButtonType } from "@/app/types";
+import { Button } from "../Button/Button";
 
 import styles from "./Product.module.css";
 

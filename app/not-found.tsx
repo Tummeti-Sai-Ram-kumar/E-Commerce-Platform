@@ -9,9 +9,18 @@
 */
 
 import type { FC, ReactElement } from "react";
+import Link from "next/link";
+
+import styles from "./not-found.module.css";
 
 const NotFound: FC = (): ReactElement => {
-  return <div>notFound</div>;
+  return (
+    <div className={styles.notFound}>
+      <h1>404</h1>
+      <p>Page not found</p>
+      <Link href="/">Go back to the home page</Link>
+    </div>
+  );
 };
 
 export default NotFound;

@@ -3,7 +3,6 @@
 import type { FC, ReactElement } from "react";
 
 import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
-
 import { ProductType } from "@/app/types";
 
 import styles from "./Stepper.module.css";

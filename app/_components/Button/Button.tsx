@@ -2,9 +2,10 @@
 
 import type { FC, ReactElement } from "react";
 
-import { ButtonType, ProductType } from "@/app/types";
 import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
-import { Stepper } from "@/app/_components/Stepper/Stepper";
+import { ButtonType, ProductType } from "@/app/types";
+
+import { Stepper } from "../Stepper/Stepper";
 
 import styles from "./Button.module.css";
 
@@ -28,7 +29,7 @@ const InnerButton: FC<InnerButtonProps> = ({ name, className, disabled = false, 
 };
 
 export const Button: FC<ButtonProps> = ({ name, className, disabled = false, item }): ReactElement => {
-  const { showCart, setShowCart, cartItems, setCartItems } = useRootLayoutContext();
+  const { setShowCart, cartItems, setCartItems } = useRootLayoutContext();
 
   const isInCart = cartItems.some((cartItem) => cartItem.id === item?.id);
 
@@ -38,6 +39,14 @@ export const Button: FC<ButtonProps> = ({ name, className, disabled = false, ite
     setCartItems((cartItems) => [{ ...item, quantity: 1 }, ...cartItems]);
     setShowCart(true);
   };
+
+  const handleContinueShopping = () => {
+    setShowCart(false);
+  };
+
+  if (name === ButtonType.CONTINUE_SHOPPING) {
+    return <InnerButton name={name} className={className} disabled={disabled} onclick={handleContinueShopping} />;
+  }
 
   if (name === ButtonType.ADD_TO_WISHLIST) {
     return <InnerButton name={name} className={className} disabled={disabled} />;

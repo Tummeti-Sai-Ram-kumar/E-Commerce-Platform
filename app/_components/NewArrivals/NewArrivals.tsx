@@ -4,11 +4,10 @@ import type { FC, ReactElement, MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
-import type { ProductType } from "@/app/types";
-import { ButtonType } from "@/app/types";
+import { ButtonType, type ProductType } from "@/app/types";
 
-import { ChevronIcon } from "./assets/ChevronIcon";
 import { Button } from "../Button/Button";
+import { ChevronIcon } from "./assets/ChevronIcon";
 
 import styles from "./NewArrivals.module.css";
 

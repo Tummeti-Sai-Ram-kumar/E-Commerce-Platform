@@ -2,16 +2,19 @@ import type { FC, PropsWithChildren, ReactElement } from "react";
 import { Metadata } from "next";
 import { Poppins } from "next/font/google";
 
+import { Cart } from "@/app/_components/Cart/Cart";
+import { Navigation } from "@/app/_components/Navigation/Navigation";
+import { RootLayoutProvider } from "@/app/_context/RootLayoutProvider";
+
+import "@/app/_styles/styles.css";
+
 /* @ is path alising that indicates the project root which is a convention kept inside tsConfig.json */
 
 /*
   A folder starting with _ is private: Next ignores it for routing, so even a
   page.tsx inside it is not a URL. Without the _, a page.tsx in that folder becomes a public route.
 */
-import { Navigation } from "@/app/_components/Navigation/Navigation";
-import { RootLayoutProvider } from "@/app/_context/RootLayoutProvider";
 
-import "@/app/_styles/styles.css";
 /* 
   This is the entry point for the application and it wraps every page as a children.
   It must include html and body tags.
@@ -93,7 +96,9 @@ const RootLayout: FC<PropsWithChildren> = ({ children }): ReactElement => {
       <body className={fontName.className}>
         <RootLayoutProvider>
           <Navigation />
-          <main>{children}</main>
+          <main>
+            {children} <Cart />
+          </main>
         </RootLayoutProvider>
       </body>
     </html>
