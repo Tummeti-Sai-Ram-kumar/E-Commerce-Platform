@@ -1,6 +1,7 @@
+"use client";
+
 import type { FC, ReactElement } from "react";
 import { memo } from "react";
-
 import Image from "next/image";
 
 import type { ProductType } from "@/app/types";

@@ -4,12 +4,12 @@ import type { FC, ReactElement } from "react";
 import { useCallback } from "react";
 import Link from "next/link";
 
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
 import type { ProductType } from "@/app/types";
 
 import { Product } from "../Product/Product";
 
 import styles from "./ProductsExpander.module.css";
-import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
 
 interface ProductsExpanderProps {
   products: ProductType[];

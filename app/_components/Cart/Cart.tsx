@@ -1,25 +1,27 @@
 "use client";
 
 import type { FC, ReactElement } from "react";
-import Image from "next/image";
+import { useCallback } from "react";
 import Link from "next/link";
 
 import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
 import { ButtonType } from "@/app/types";
 
 import { Button } from "../Button/Button";
-import { Stepper } from "../Stepper/Stepper";
+import { CartItem } from "./CartItem";
 import { CloseIcon } from "./assets/CloseIcon";
-import { DeleteIcon } from "./assets/DeleteIcon";
 
 import styles from "./Cart.module.css";
 
 export const Cart: FC = (): ReactElement => {
   const { showCart, setShowCart, cartItems, setCartItems } = useRootLayoutContext();
 
-  const removeFromCart = (id: string) => {
-    setCartItems((cartItems) => cartItems.filter((item) => item.id !== id));
-  };
+  const removeFromCart = useCallback(
+    (id: string) => {
+      setCartItems((cartItems) => cartItems.filter((item) => item.id !== id));
+    },
+    [setCartItems],
+  );
 
   const handleContinueShopping = () => {
     setShowCart(false);
@@ -37,16 +39,7 @@ export const Cart: FC = (): ReactElement => {
       {cartItems.length > 0 ? (
         <div className={styles.cart__items}>
           {cartItems.map((item) => (
-            <div key={item.id} className={styles.cart__item}>
-              <Image src={item.image ?? item.thumbnail} width={100} height={100} alt={item.id} className={styles.cart__itemImage} />
-              <p className={styles.cart__itemBrand}>{item.title.slice(0, 36)}</p>
-              <p className={styles.cart__itemSize}>Size: 9</p>
-              <p className={styles.cart__itemPrice}>USD {item.avg_price ?? item.price}</p>
-              <button className={styles.cart__itemDelete} onClick={() => removeFromCart(item.id)}>
-                <DeleteIcon />
-              </button>
-              <Stepper item={item} className={styles.cart__itemStepper} />
-            </div>
+            <CartItem key={item.id} item={item} onRemove={removeFromCart} />
           ))}
         </div>
       ) : (
