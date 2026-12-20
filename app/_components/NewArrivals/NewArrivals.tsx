@@ -77,7 +77,7 @@ export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement =>
           {products.map((item) => {
             const isInCart = cartItems.some((cartItem) => cartItem.id === item?.id);
 
-            return <MemoizedNewArrival key={item.id} item={item} isInCart={!!isInCart} onClick={handleAddToCart} />;
+            return <MemoizedNewArrival key={item.id} item={item} isInCart={isInCart} onClick={handleAddToCart} />;
           })}
         </div>
       </div>

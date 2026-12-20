@@ -16,7 +16,7 @@ const NewArrivalsSection: FC = async (): Promise<ReactElement> => {
 
 const ProductsExpanderSection: FC = async (): Promise<ReactElement> => {
   const { data } = await getProducts();
-  return <ProductsExpander products={data} />;
+  return <ProductsExpander products={data.slice(-6, -1)} />;
 };
 
 const Page: FC = (): ReactElement => {

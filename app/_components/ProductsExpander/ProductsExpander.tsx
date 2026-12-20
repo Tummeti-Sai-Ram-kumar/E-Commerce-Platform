@@ -1,4 +1,7 @@
+"use client";
+
 import type { FC, ReactElement } from "react";
+import { useCallback } from "react";
 import Link from "next/link";
 
 import type { ProductType } from "@/app/types";
@@ -6,13 +9,24 @@ import type { ProductType } from "@/app/types";
 import { Product } from "../Product/Product";
 
 import styles from "./ProductsExpander.module.css";
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
 
 interface ProductsExpanderProps {
   products: ProductType[];
 }
 
 export const ProductsExpander: FC<ProductsExpanderProps> = ({ products }): ReactElement => {
-  const primaryProducts = products.slice(-6, -1);
+  const { setShowCart, cartItems, setCartItems } = useRootLayoutContext();
+
+  const handleAddToCart = useCallback(
+    (item?: ProductType) => {
+      if (!item) return;
+
+      setCartItems((cartItems) => [{ ...item, quantity: 1 }, ...cartItems]);
+      setShowCart(true);
+    },
+    [setCartItems, setShowCart],
+  );
 
   return (
     <div className={styles.productsExpander}>
@@ -20,8 +34,10 @@ export const ProductsExpander: FC<ProductsExpanderProps> = ({ products }): React
         <p className={styles.productsExpander__title}>Trending Products</p>
       </div>
       <div className={styles.productsExpander__products}>
-        {primaryProducts.map((product: ProductType) => {
-          return <Product key={product.id} product={product} />;
+        {products.map((product: ProductType) => {
+          const isInCart = cartItems.some((cartItem) => cartItem.id === product?.id);
+
+          return <Product key={product.id} product={product} isInCart={isInCart} onClick={handleAddToCart} />;
         })}
         <div className={styles.productsExpander__exploreAllProducts}>
           <p className={styles.productsExpander__exploreAllProducts__title}>Explore Full Catalog</p>
@@ -33,3 +49,5 @@ export const ProductsExpander: FC<ProductsExpanderProps> = ({ products }): React
     </div>
   );
 };
+
+ProductsExpander.displayName = "ProductsExpander";
