@@ -1,13 +1,13 @@
 "use client";
 
 import type { FC, ReactElement, MouseEvent } from "react";
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ProductType } from "@/app/types";
 
-import { ButtonType, type ProductType } from "@/app/types";
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
 
-import { Button } from "../Button/Button";
-import { ChevronIcon } from "./assets/ChevronIcon";
+import { MemoizedChevronIcon } from "./assets/ChevronIcon";
+import { MemoizedNewArrival } from "./NewArrival";
 
 import styles from "./NewArrivals.module.css";
 
@@ -16,17 +16,19 @@ interface NewArrivalsProps {
 }
 
 export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement => {
+  const { setShowCart, cartItems, setCartItems } = useRootLayoutContext();
+
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const slideRef = useRef<HTMLDivElement>(null);
 
-  const handlePrevious = () => {
+  const handlePrevious = useCallback(() => {
     setCurrentIndex((currentIndex - 1 + products.length) % products.length);
-  };
+  }, [currentIndex, products]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setCurrentIndex((currentIndex + 1) % products.length);
-  };
+  }, [currentIndex, products]);
 
   const handleDotClick = (element: MouseEvent<HTMLDivElement>) => {
     if (!(element.target instanceof Element)) return;
@@ -37,6 +39,16 @@ export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement =>
 
     setCurrentIndex(Number(index));
   };
+
+  const handleAddToCart = useCallback(
+    (item?: ProductType) => {
+      if (!item) return;
+
+      setCartItems((cartItems) => [{ ...item, quantity: 1 }, ...cartItems]);
+      setShowCart(true);
+    },
+    [setCartItems, setShowCart],
+  );
 
   useEffect(() => {
     const element = slideRef.current;
@@ -55,32 +67,17 @@ export const NewArrivals: FC<NewArrivalsProps> = ({ products }): ReactElement =>
       <div className={styles.newArrivals__header}>
         <p className={styles.newArrivals__title}>New Arrivals</p>
         <div className={styles.newArrivals__controls}>
-          <ChevronIcon className={styles.newArrivals__prev} onClick={handlePrevious} />
-          <ChevronIcon className={styles.newArrivals__next} onClick={handleNext} />
+          <MemoizedChevronIcon className={styles.newArrivals__prev} onClick={handlePrevious} />
+          <MemoizedChevronIcon className={styles.newArrivals__next} onClick={handleNext} />
         </div>
       </div>
 
       <div className={styles.newArrivals__slidesWrapper}>
         <div className={styles.newArrivals__items} ref={slideRef}>
-          {products.map((item, index) => {
-            return (
-              <div key={item.id} className={styles.newArrivals__slide}>
-                <div className={styles.newArrivals__slideImageContainer}>
-                  <Image src={item.thumbnail} alt={item.title} className={styles.newArrivals__slideImage} fill />
-                </div>
+          {products.map((item) => {
+            const isInCart = cartItems.some((cartItem) => cartItem.id === item?.id);
 
-                <div className={styles.newArrivals__slideContent}>
-                  <p>New drop</p>
-                  <p className={styles.newArrivals__captionTitle}>{products[index]?.title}</p>
-                  <p>{products[index]?.brand}</p>
-                  <p className={styles.newArrivals__captionPrice}>USD {products[index]?.price}</p>
-                  <div className={styles.newArrivals__buttons}>
-                    <Button name={ButtonType.ADD_TO_CART} item={item} />
-                    <Button name={ButtonType.ADD_TO_WISHLIST} disabled />
-                  </div>
-                </div>
-              </div>
-            );
+            return <MemoizedNewArrival key={item.id} item={item} isInCart={!!isInCart} onClick={handleAddToCart} />;
           })}
         </div>
       </div>

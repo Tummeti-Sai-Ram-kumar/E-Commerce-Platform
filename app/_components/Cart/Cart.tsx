@@ -21,6 +21,10 @@ export const Cart: FC = (): ReactElement => {
     setCartItems((cartItems) => cartItems.filter((item) => item.id !== id));
   };
 
+  const handleContinueShopping = () => {
+    setShowCart(false);
+  };
+
   const cartLength = cartItems.reduce((acc, cartItem) => acc + cartItem.quantity, 0);
   const subtotal = cartItems.reduce((acc, cartItem) => acc + (cartItem.avg_price ?? cartItem.price) * cartItem.quantity, 0).toFixed(2);
 
@@ -52,7 +56,7 @@ export const Cart: FC = (): ReactElement => {
             Looks like you haven&apos;t added any drops yet. Explore our latest arrivals and trending silhouettes.
           </p>
 
-          <Button name={ButtonType.CONTINUE_SHOPPING} />
+          <Button name={ButtonType.CONTINUE_SHOPPING} onclick={handleContinueShopping} />
         </div>
       )}
 
@@ -70,7 +74,7 @@ export const Cart: FC = (): ReactElement => {
             <p className={styles.cart__checkoutPrice}>${subtotal}</p>
           </div>
           <Button name={ButtonType.CHECKOUT} />
-          <Link href="/" className={styles.cart__checkoutContinue}>
+          <Link href="/" className={styles.cart__checkoutContinue} onClick={handleContinueShopping}>
             Continue Shopping
           </Link>
         </div>

@@ -14,13 +14,13 @@
 
 import type { FC, ReactElement } from "react";
 
-const Error: FC<{ error: Error; reset: () => void }> = ({ error, reset }): ReactElement => {
+const ErrorMsg: FC<{ errorMsg: string; reset: () => void }> = ({ errorMsg, reset }): ReactElement => {
   return (
     <div>
-      error: {error.message}
+      <p>Error: {errorMsg}</p>
       <button onClick={reset}>Reset</button>
     </div>
   );
 };
 
-export default Error;
+export default ErrorMsg;

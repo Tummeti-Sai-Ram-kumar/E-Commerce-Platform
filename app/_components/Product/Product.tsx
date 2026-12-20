@@ -1,3 +1,5 @@
+"use client";
+
 import type { FC, ReactElement } from "react";
 import Image from "next/image";
 
@@ -6,12 +8,25 @@ import { ButtonType, type ProductType } from "@/app/types";
 import { Button } from "../Button/Button";
 
 import styles from "./Product.module.css";
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
+import { Stepper } from "../Stepper/Stepper";
 
 export interface ProductProps {
   product: ProductType;
 }
 
 export const Product: FC<ProductProps> = ({ product }): ReactElement => {
+  const { setShowCart, cartItems, setCartItems } = useRootLayoutContext();
+
+  const isInCart = cartItems.some((cartItem) => cartItem.id === product?.id);
+
+  const handleAddToCart = (item?: ProductType) => {
+    if (!item) return;
+
+    setCartItems((cartItems) => [{ ...item, quantity: 1 }, ...cartItems]);
+    setShowCart(true);
+  };
+
   return (
     <div className={styles.product}>
       <div className={styles.product__image}>
@@ -23,7 +38,11 @@ export const Product: FC<ProductProps> = ({ product }): ReactElement => {
 
         <div className={styles.product__actions}>
           <p className={styles.product__price}>USD {product.avg_price}</p>
-          <Button name={ButtonType.ADD_TO_CART} className={styles.product__cart} item={product} />
+          {isInCart ? (
+            <Stepper item={product} className={styles.product__cart} />
+          ) : (
+            <Button name={ButtonType.ADD_TO_CART} className={styles.product__cart} onclick={() => handleAddToCart(product)} />
+          )}
         </div>
       </div>
     </div>
