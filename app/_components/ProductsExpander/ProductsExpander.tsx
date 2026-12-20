@@ -1,16 +1,17 @@
-import { FC, ReactElement } from "react";
+import type { FC, ReactElement } from "react";
 import Link from "next/link";
 
-import { getProducts } from "@/app/_data/data";
 import type { ProductType } from "@/app/types";
 
 import { Product } from "../Product/Product";
 
 import styles from "./ProductsExpander.module.css";
 
-export const ProductsExpander: FC = async (): Promise<ReactElement> => {
-  const { data: products } = await getProducts();
+interface ProductsExpanderProps {
+  products: ProductType[];
+}
 
+export const ProductsExpander: FC<ProductsExpanderProps> = ({ products }): ReactElement => {
   const primaryProducts = products.slice(-6, -1);
 
   return (

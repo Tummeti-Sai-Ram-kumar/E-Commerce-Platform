@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { ProductType } from "@/app/types";
+import type { ProductType } from "@/app/types";
 
 const API_ARRIVALS_URL = process.env.VITE_ARRIVALS_URL;
 const API_PRODUCT_URL = process.env.VITE_PRODUCT_URL;

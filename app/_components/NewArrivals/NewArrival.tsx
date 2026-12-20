@@ -1,13 +1,14 @@
 import type { FC, ReactElement } from "react";
-import Image from "next/image";
 import { memo } from "react";
+import Image from "next/image";
 
-import { ButtonType, type ProductType } from "@/app/types";
+import type { ProductType } from "@/app/types";
+import { ButtonType } from "@/app/types";
 
 import { Button } from "../Button/Button";
+import { Stepper } from "../Stepper/Stepper";
 
 import styles from "./NewArrivals.module.css";
-import { Stepper } from "../Stepper/Stepper";
 
 export interface NewArrivalProps {
   item: ProductType;

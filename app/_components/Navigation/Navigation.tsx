@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, ReactElement } from "react";
+import type { FC, ReactElement } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 

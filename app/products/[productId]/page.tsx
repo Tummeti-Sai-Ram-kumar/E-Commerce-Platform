@@ -1,8 +1,8 @@
-import { FC, ReactElement } from "react";
-import { Metadata } from "next";
+import type { FC, ReactElement } from "react";
+import type { Metadata } from "next";
 
 import { getProduct, getProducts } from "@/app/_data/data";
-import { ProductType } from "@/app/types";
+import type { ProductType } from "@/app/types";
 
 type ProductId = {
   productId: string;

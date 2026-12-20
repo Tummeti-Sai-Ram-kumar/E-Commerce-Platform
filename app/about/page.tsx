@@ -1,5 +1,5 @@
-import { FC, ReactElement } from "react";
-import { Metadata } from "next";
+import type { FC, ReactElement } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import styles from "@/app/_styles/About.module.css";

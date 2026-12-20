@@ -1,4 +1,4 @@
-import { FC, ReactElement } from "react";
+import type { FC, ReactElement } from "react";
 import Image from "next/image";
 
 import heroBannerDesktop from "./assets/heroBannerDesktop.png";

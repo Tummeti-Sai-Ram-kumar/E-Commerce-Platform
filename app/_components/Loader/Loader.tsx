@@ -1,5 +1,4 @@
-import { FC, ReactElement } from "react";
-
+import type { FC, ReactElement } from "react";
 import Image from "next/image";
 
 import styles from "./Loader.module.css";

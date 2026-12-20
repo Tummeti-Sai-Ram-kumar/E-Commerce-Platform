@@ -1,5 +1,5 @@
 import type { FC, PropsWithChildren, ReactElement } from "react";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 
 import { Cart } from "@/app/_components/Cart/Cart";

@@ -2,9 +2,9 @@
 
 import type { FC, ReactElement, MouseEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ProductType } from "@/app/types";
 
 import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
+import type { ProductType } from "@/app/types";
 
 import { MemoizedChevronIcon } from "./assets/ChevronIcon";
 import { MemoizedNewArrival } from "./NewArrival";

@@ -6,12 +6,17 @@ import { HeroBanner } from "@/app/_components/HeroBanner/HeroBanner";
 import { Loader } from "@/app/_components/Loader/Loader";
 import { NewArrivals } from "@/app/_components/NewArrivals/NewArrivals";
 import { ProductsExpander } from "@/app/_components/ProductsExpander/ProductsExpander";
-import { getArrivals } from "@/app/_data/data";
+import { getArrivals, getProducts } from "@/app/_data/data";
 
 const NewArrivalsSection: FC = async (): Promise<ReactElement> => {
   const { products } = await getArrivals();
 
   return <NewArrivals products={products} />;
+};
+
+const ProductsExpanderSection: FC = async (): Promise<ReactElement> => {
+  const { data } = await getProducts();
+  return <ProductsExpander products={data} />;
 };
 
 const Page: FC = (): ReactElement => {
@@ -20,7 +25,7 @@ const Page: FC = (): ReactElement => {
       <HeroBanner />
       <Suspense fallback={<Loader />}>
         <NewArrivalsSection />
-        <ProductsExpander />
+        <ProductsExpanderSection />
       </Suspense>
       <Footer />
     </>

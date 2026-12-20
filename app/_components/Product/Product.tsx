@@ -3,13 +3,14 @@
 import type { FC, ReactElement } from "react";
 import Image from "next/image";
 
-import { ButtonType, type ProductType } from "@/app/types";
+import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
+import type { ProductType } from "@/app/types";
+import { ButtonType } from "@/app/types";
 
 import { Button } from "../Button/Button";
+import { Stepper } from "../Stepper/Stepper";
 
 import styles from "./Product.module.css";
-import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
-import { Stepper } from "../Stepper/Stepper";
 
 export interface ProductProps {
   product: ProductType;
