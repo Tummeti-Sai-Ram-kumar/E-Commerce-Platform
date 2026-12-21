@@ -125,12 +125,18 @@
     padding: 10px 15px;
   }
 
-  .footer__newsLetterButton {
-    padding: 10px 15px;
-  }
-
   .footer__quickLinks {
     gap: 10px;
+  }
+
+  .footer__newsLetterInputContainer {
+    width: 100%;
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px) {
+  .footer__newsLetterInputContainer {
+    width: 100%;
   }
 }
 
