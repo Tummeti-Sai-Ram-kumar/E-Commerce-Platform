@@ -20,13 +20,17 @@
 }
 
 .productsExpander__exploreAllProducts {
+  position: relative;
   border-radius: 12px;
-  background-image: url("./exploreAllBg.png");
-  background-size: cover;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
+}
+
+.productsExpander__exploreAllProducts__image {
+  z-index: -1;
+  border-radius: inherit;
 }
 
 .productsExpander__exploreAllProducts__title {

@@ -2,6 +2,8 @@
 
 import type { FC, ReactElement } from "react";
 import { useCallback } from "react";
+
+import Image from "next/image";
 import Link from "next/link";
 
 import { useRootLayoutContext } from "@/app/_context/RootLayoutProvider";
@@ -10,6 +12,7 @@ import type { ProductType } from "@/app/types";
 import { Product } from "../Product/Product";
 
 import styles from "./ProductsExpander.module.css";
+import exploreAllBg from "./exploreAllBg.png";
 
 interface ProductsExpanderProps {
   products: ProductType[];
@@ -40,6 +43,13 @@ export const ProductsExpander: FC<ProductsExpanderProps> = ({ products }): React
           return <Product key={product.id} product={product} isInCart={isInCart} onClick={handleAddToCart} />;
         })}
         <div className={styles.productsExpander__exploreAllProducts}>
+          <Image
+            src={exploreAllBg}
+            alt="Explore Full Catalog"
+            fill
+            className={styles.productsExpander__exploreAllProducts__image}
+            loading="eager"
+          />
           <p className={styles.productsExpander__exploreAllProducts__title}>Explore Full Catalog</p>
           <Link href="/products" className={styles.productsExpander__exploreAllProducts__button}>
             View All Products

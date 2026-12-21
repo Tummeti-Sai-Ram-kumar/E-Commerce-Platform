@@ -22,7 +22,7 @@ const ProductInner: FC<ProductProps> = ({ product, isInCart, onClick }): ReactEl
   return (
     <div className={styles.product}>
       <div className={styles.product__image}>
-        <Image src={product.grid_picture_url} alt={product.title ?? product.name} fill />
+        <Image src={product.grid_picture_url} alt={product.title ?? product.name} fill blurDataURL={product.grid_picture_url} />
       </div>
       <div className={styles.product__content}>
         <p className={styles.product__title}>{product.title ?? product.name}</p>
