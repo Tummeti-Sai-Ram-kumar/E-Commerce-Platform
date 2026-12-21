@@ -4,7 +4,6 @@ import type { ProductType } from "@/app/types";
 
 const API_ARRIVALS_URL = process.env.VITE_ARRIVALS_URL;
 const API_PRODUCT_URL = process.env.VITE_PRODUCT_URL;
-const API_PRODUCT_KEY = process.env.VITE_PRODUCT_KEY;
 
 export const getArrivals = async () => {
 	const controller = new AbortController();
@@ -24,14 +23,14 @@ export const getArrivals = async () => {
 
 export const getProducts = async () => {
 	try {
-		if (!API_PRODUCT_URL || !API_PRODUCT_KEY) {
+		if (!API_PRODUCT_URL) {
 			throw new Error("API_PRODUCT_URL or API_PRODUCT_KEY is not defined here");
 		}
 
 		const response = await fetch(API_PRODUCT_URL, {
-			headers: {
-				Authorization: API_PRODUCT_KEY,
-			},
+			// headers: {
+			// 	Authorization: API_PRODUCT_KEY,
+			// },
 			// next: {
 			// 	revalidate: 3600, /* This will revalidate the page every hour which is the ISR */
 			// },

@@ -19,10 +19,16 @@ export interface CartItemProps {
 const CartItemInner: FC<CartItemProps> = ({ item, onRemove }): ReactElement => {
   return (
     <div className={styles.cart__item}>
-      <Image src={item.image ?? item.thumbnail} width={100} height={100} alt={item.id} className={styles.cart__itemImage} />
-      <p className={styles.cart__itemBrand}>{item.title.slice(0, 36)}</p>
+      <Image
+        src={item.thumbnail ?? item.image ?? item.grid_picture_url}
+        width={100}
+        height={100}
+        alt={item.id}
+        className={styles.cart__itemImage}
+      />
+      <p className={styles.cart__itemBrand}>{(item.title ?? item.name).slice(0, 36)}</p>
       <p className={styles.cart__itemSize}>Size: 9</p>
-      <p className={styles.cart__itemPrice}>USD {item.avg_price ?? item.price}</p>
+      <p className={styles.cart__itemPrice}>USD {item.price ?? item.retail_price_cents / 100}</p>
       <button type="button" className={styles.cart__itemDelete} onClick={() => onRemove(item.id)}>
         <DeleteIcon />
       </button>

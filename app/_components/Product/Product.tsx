@@ -22,14 +22,14 @@ const ProductInner: FC<ProductProps> = ({ product, isInCart, onClick }): ReactEl
   return (
     <div className={styles.product}>
       <div className={styles.product__image}>
-        <Image src={product.image} alt={product.title} fill />
+        <Image src={product.grid_picture_url} alt={product.title ?? product.name} fill />
       </div>
       <div className={styles.product__content}>
-        <p className={styles.product__title}>{product.title}</p>
-        <p>{product.brand}</p>
+        <p className={styles.product__title}>{product.title ?? product.name}</p>
+        <p className={styles.product__brand}>{product.brand ?? product.brand_name}</p>
 
         <div className={styles.product__actions}>
-          <p className={styles.product__price}>USD {product.avg_price}</p>
+          <p className={styles.product__price}>USD {product.retail_price_cents / 100} </p>
           {isInCart ? (
             <Stepper item={product} className={styles.product__cart} />
           ) : (

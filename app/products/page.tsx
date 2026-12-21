@@ -21,7 +21,7 @@ interface ProductListProps {
 }
 
 const ProductListSection: FC<ProductListProps> = async ({ filter }): Promise<ReactElement> => {
-  const { data: products } = await getProducts();
+  const { sneakers: products } = await getProducts();
   return <ProductList filter={filter} products={products} />;
 };
 

@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import styles from "./ProductFilters.module.css";
 
-const brands = ["All", "Jordan", "Asics", "Nike"];
+const brands = ["All", "Air Jordan", "Adidas", "Nike"];
 
 export const ProductFilters: FC = (): ReactElement => {
   const router = useRouter();

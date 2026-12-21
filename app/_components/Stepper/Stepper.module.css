@@ -1,32 +1,32 @@
 .stepper {
-    display: flex;
-    width: 100px;
-    height: 100%;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-around;
-    border-radius: 5px;
-    padding: 10px;
-    gap: 10px;
-    background: #004793;
+  display: flex;
+  width: 100px;
+  height: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 5px;
+  padding: 10px;
+  gap: 10px;
+  background: #004793;
 }
 
 .stepper__decrement,
 .stepper__increment,
 .stepper__input {
-    font-size: 16px;
-    font-weight: 600;
-    color: #fff;
-    border: 1px solid transparent;
-    cursor: pointer;
-    background: transparent;
+  font-size: var(--font-body);
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
 }
 
 .stepper__input {
-    cursor: auto
+  cursor: auto;
 }
 
 .stepper__decrement:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
+  cursor: not-allowed;
+  opacity: 0.5;
 }

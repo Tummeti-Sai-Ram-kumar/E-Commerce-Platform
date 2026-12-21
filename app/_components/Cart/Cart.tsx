@@ -28,7 +28,9 @@ export const Cart: FC = (): ReactElement => {
   };
 
   const cartLength = cartItems.reduce((acc, cartItem) => acc + cartItem.quantity, 0);
-  const subtotal = cartItems.reduce((acc, cartItem) => acc + (cartItem.avg_price ?? cartItem.price) * cartItem.quantity, 0).toFixed(2);
+  const subtotal = cartItems
+    .reduce((acc, cartItem) => acc + (cartItem.price ?? cartItem.retail_price_cents / 100) * cartItem.quantity, 0)
+    .toFixed(2);
 
   return (
     <div className={`${styles.cart} ${showCart ? styles["cart--reveal"] : ""}`}>

@@ -8,15 +8,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   margin-bottom: 20px;
 }
 
 .newArrivals__title {
-  font-size: 32px;
+  font-size: var(--font-section);
   font-weight: 600;
-  color: #00458F;
-  font-family: 'Poppins', sans-serif;
+  color: #00458f;
 }
 
 .newArrivals__controls {
@@ -59,8 +57,6 @@
   width: 250%;
   display: flex;
   flex-direction: row;
-  /* animation: slide 15s ease-in-out infinite; */
-
   transform: translateX(calc(var(--current-index) * -20%));
 }
 
@@ -70,13 +66,12 @@
   flex-direction: row;
   overflow: hidden;
   transform: translateX(0%);
-
   margin-right: 20px;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #e5e7eb;
   border-radius: 12px;
-  box-shadow: 0 1px 3px 0 rgba(17, 24, 39, 0.04),
+  box-shadow:
+    0 1px 3px 0 rgba(17, 24, 39, 0.04),
     0 1px 2px -1px rgba(17, 24, 39, 0.02);
-
 }
 
 .newArrivals__slideImageContainer {
@@ -94,27 +89,27 @@
 
 .newArrivals__slideContent>p:nth-child(1) {
   width: 70px;
-  font-size: 12px;
+  font-size: var(--font-caption);
   font-weight: 600;
   color: #fff;
   border-radius: 10px;
   padding: 5px;
   margin-bottom: 10px;
-  background-color: #00458F;
+  background-color: #00458f;
 }
 
-.newArrivals__slideContent>p:nth-child(2) {
-  font-size: 24px;
-  color: #00458F;
+.newArrivals__captionTitle {
+  font-size: var(--font-heading);
+  color: #00458f;
 }
 
 .newArrivals__slideContent>p:nth-child(3) {
-  font-size: 12px;
-  color: #6B7280;
+  font-size: var(--font-caption);
+  color: #6b7280;
 }
 
-.newArrivals__slideContent>p:nth-child(4) {
-  font-size: 20px;
+.newArrivals__captionPrice {
+  font-size: var(--font-subheading);
   font-weight: 600;
 }
 
@@ -124,24 +119,6 @@
   align-items: center;
   gap: 30px;
   transform: translateY(20px);
-}
-
-@keyframes slide {
-  0% {
-    transform: translateX(0%);
-  }
-
-  33.33% {
-    transform: translateX(-40%);
-  }
-
-  66.66% {
-    transform: translateX(-80%);
-  }
-
-  100% {
-    transform: translateX(0%);
-  }
 }
 
 .newArrivals__dots {
@@ -162,4 +139,30 @@
 
 .newArrivals__dotActive {
   background-color: #004793;
+}
+
+@media (orientation: portrait) and (max-width: 1023px) {
+  .newArrivals__items {
+    width: 500%;
+  }
+
+  .newArrivals__slide {
+    margin-right: 0;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .newArrivals__slideImageContainer {
+    width: 100%;
+    height: 240px;
+  }
+
+  .newArrivals__slideContent {
+    margin-bottom: 20px;
+  }
+
+  .newArrivals__buttons {
+    gap: 16px;
+    transform: translateY(12px);
+  }
 }

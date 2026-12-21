@@ -4,7 +4,7 @@
 }
 
 .products__searchContainer {
-  font-size: 24px;
+  font-size: var(--font-heading);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -17,12 +17,12 @@
   outline: none;
   background: transparent;
   border-bottom: 1px solid black;
-  font-size: 24px;
+  font-size: var(--font-heading);
 }
 
 .products__item {
   width: 100%;
-  font-size: 20px;
+  font-size: var(--font-subheading);
 }
 
 .products__itemLink {
@@ -45,19 +45,16 @@
   gap: 10px;
 }
 
-@media (max-width: 500px) and (orientation: portrait),
-(max-width: 768px) and (orientation: landscape) {
+@media (orientation: portrait) and (max-width: 1023px) {
   .products__searchContainer {
-    font-size: 20px;
     margin-bottom: 10px;
   }
 
   .products__searchInput {
     width: 100%;
-    font-size: 20px;
   }
 
   .products__item {
-    font-size: 16px;
+    font-size: var(--font-body);
   }
 }

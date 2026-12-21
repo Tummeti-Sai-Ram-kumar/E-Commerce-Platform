@@ -28,7 +28,7 @@ export const ProductList: FC<ProductListProps> = ({ filter, products }): ReactEl
   );
 
   const filteredProducts = products.filter((product: ProductType) => {
-    return filter === "All" || product.brand.toLowerCase() === filter.toLowerCase();
+    return filter === "All" || product.brand_name.toLowerCase() === filter.toLowerCase();
   });
 
   return (

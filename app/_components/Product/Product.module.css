@@ -1,53 +1,72 @@
 .product {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #FFFFFF;
-    border: 1px solid #E5E7EB;
-    border-radius: 12px;
-    box-shadow: 0 1px 3px 0 rgba(17, 24, 39, 0.04),
-        0 1px 2px -1px rgba(17, 24, 39, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow:
+    0 1px 3px 0 rgba(17, 24, 39, 0.04),
+    0 1px 2px -1px rgba(17, 24, 39, 0.02);
 }
 
 .product:hover {
-    border-color: #D1D5DB;
-    box-shadow: 0 10px 24px -4px rgba(17, 24, 39, 0.08),
-        0 4px 8px -2px rgba(17, 24, 39, 0.03);
+  border-color: #d1d5db;
+  box-shadow:
+    0 10px 24px -4px rgba(17, 24, 39, 0.08),
+    0 4px 8px -2px rgba(17, 24, 39, 0.03);
 }
 
 .product__image {
-    position: relative;
-    width: 400px;
-    height: 200px;
+  position: relative;
+  width: 375px;
+  aspect-ratio: 2 / 1;
 }
 
 .product__content {
-    width: 100%;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .product__actions {
-    position: relative;
-    display: flex;
-    width: 100%;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    padding: 10px;
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
 }
 
 .product__title,
 .product__price {
-    font-size: 16px;
-    font-weight: 600;
-    font-family: 'Poppins', sans-serif;
+  font-size: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.product__brand {
+  text-transform: capitalize;
+}
+
+.product__content>p:not(.product__title) {
+  font-size: var(--font-small);
+  color: #6b7280;
 }
 
 .product__cart {
-    position: absolute;
-    bottom: 0px;
-    right: 0px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+@media (orientation: portrait) and (max-width: 1023px) {
+  .product__image {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    height: auto;
+  }
 }

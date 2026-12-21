@@ -1,6 +1,30 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --font-brand: 30px;
+  --font-section: 32px;
+  --font-heading: 24px;
+  --font-subheading: 20px;
+  --font-body-lg: 18px;
+  --font-body: 16px;
+  --font-small: 14px;
+  --font-caption: 12px;
+}
+
+@media (orientation: portrait) and (max-width: 1023px) {
+  :root {
+    --font-brand: 22px;
+    --font-section: 24px;
+    --font-heading: 18px;
+    --font-subheading: 18px;
+    --font-body-lg: 16px;
+    --font-body: 14px;
+    --font-small: 13px;
+    --font-caption: 12px;
+  }
 }
