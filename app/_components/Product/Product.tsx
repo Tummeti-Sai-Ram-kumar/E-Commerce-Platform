@@ -4,6 +4,7 @@ import type { FC, ReactElement } from "react";
 import { memo } from "react";
 import Image from "next/image";
 
+import placeHolder from "@/app/_assets/placeHolder.jpg";
 import type { ProductType } from "@/app/types";
 import { ButtonType } from "@/app/types";
 
@@ -22,7 +23,13 @@ const ProductInner: FC<ProductProps> = ({ product, isInCart, onClick }): ReactEl
   return (
     <div className={styles.product}>
       <div className={styles.product__image}>
-        <Image src={product.grid_picture_url} alt={product.title ?? product.name} fill blurDataURL={product.grid_picture_url} />
+        <Image
+          src={product.grid_picture_url}
+          alt={product.title ?? product.name}
+          fill
+          placeholder="blur"
+          blurDataURL={placeHolder.blurDataURL}
+        />
       </div>
       <div className={styles.product__content}>
         <p className={styles.product__title}>{product.title ?? product.name}</p>

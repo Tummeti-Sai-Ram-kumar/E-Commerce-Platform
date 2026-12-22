@@ -2,7 +2,6 @@
 
 import type { FC, ReactElement } from "react";
 import { useCallback } from "react";
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -48,6 +47,7 @@ export const ProductsExpander: FC<ProductsExpanderProps> = ({ products }): React
             alt="Explore Full Catalog"
             fill
             className={styles.productsExpander__exploreAllProducts__image}
+            placeholder="blur"
             loading="eager"
           />
           <p className={styles.productsExpander__exploreAllProducts__title}>Explore Full Catalog</p>
