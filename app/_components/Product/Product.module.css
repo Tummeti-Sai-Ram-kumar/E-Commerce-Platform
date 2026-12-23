@@ -20,7 +20,7 @@
 
 .product__image {
   position: relative;
-  width: 375px;
+  width: 100%;
   aspect-ratio: 1 / 1;
 }
 

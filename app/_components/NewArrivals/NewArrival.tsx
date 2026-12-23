@@ -2,11 +2,12 @@
 
 import type { FC, ReactElement } from "react";
 import { memo } from "react";
-import Image from "next/image";
 
+import placeHolder from "@/app/_assets/placeHolder.jpg";
 import type { ProductType } from "@/app/types";
 import { ButtonType } from "@/app/types";
 
+import { ImageWithLoader } from "../ImageWithLoader/ImageWithLoader";
 import { Button } from "../Button/Button";
 import { Stepper } from "../Stepper/Stepper";
 
@@ -22,7 +23,14 @@ const NewArrival: FC<NewArrivalProps> = ({ item, isInCart, onClick }): ReactElem
   return (
     <div className={styles.newArrivals__slide}>
       <div className={styles.newArrivals__slideImageContainer}>
-        <Image src={item.thumbnail} alt={item.title} className={styles.newArrivals__slideImage} fill />
+        <ImageWithLoader
+          src={item.thumbnail}
+          alt={item.title}
+          className={styles.newArrivals__slideImage}
+          fill
+          placeholder="blur"
+          blurDataURL={placeHolder.blurDataURL}
+        />
       </div>
 
       <div className={styles.newArrivals__slideContent}>

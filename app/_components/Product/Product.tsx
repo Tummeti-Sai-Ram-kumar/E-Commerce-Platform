@@ -2,12 +2,12 @@
 
 import type { FC, ReactElement } from "react";
 import { memo } from "react";
-import Image from "next/image";
 
 import placeHolder from "@/app/_assets/placeHolder.jpg";
 import type { ProductType } from "@/app/types";
 import { ButtonType } from "@/app/types";
 
+import { ImageWithLoader } from "../ImageWithLoader/ImageWithLoader";
 import { Button } from "../Button/Button";
 import { Stepper } from "../Stepper/Stepper";
 
@@ -23,7 +23,7 @@ const ProductInner: FC<ProductProps> = ({ product, isInCart, onClick }): ReactEl
   return (
     <div className={styles.product}>
       <div className={styles.product__image}>
-        <Image
+        <ImageWithLoader
           src={product.grid_picture_url}
           alt={product.title ?? product.name}
           fill
